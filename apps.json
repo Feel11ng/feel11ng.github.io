@@ -1,0 +1,7 @@
+[{
+ "name":"ExitEcho","path":"/ExitEcho/","repo":"Feel11ng/ExitEcho","version":"v1.0.3","platforms":["Windows"],
+ "icon":"icon-source.png","screen":["home.png","home-ru.png"],
+ "category":["System utilities","Системные утилиты"],
+ "description":["See which processes keep running after you close a window and how much memory they use. You decide what to stop.","Узнайте, какие процессы продолжают работать после закрытия окна и сколько памяти они занимают. Вы сами решаете, что завершить."],
+ "tags":["Exit Echo","RAM","память","процессы","мониторинг","windows","process monitor"]
+}]
