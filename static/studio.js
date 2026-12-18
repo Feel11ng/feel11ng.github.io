@@ -11,6 +11,7 @@ const nameplate=$('.object-name'), names=nameplate.dataset.names.split('|')
 const strap=$('.pass'), card=$('.badge'), studio=$('#studio')
 let on=!mode.matches, track=false, heroLive=false, studioLive=false, ready=false
 let frame=0, prev=0, clock=0, budget=0, warned=0
+let dirtySize=true
 let art, form=0, visible=0, p=0, swapped=0, swapDir=1, initial=0
 const stills=[[.28,.04,.45,.894],[.05,.06,.33,.92],[.42,-.45,-.33,.925]]
 const hand={x:0,y:0,dx:0,dy:0,id:null}
@@ -108,11 +109,13 @@ function draw(dt,now){
  const ry=y+tiltY+Math.sin(clock*.37)*.24+swapDir*smooth(fade)*Math.PI*2+p*1.7
  const rz=z+Math.sin(clock*.42)*.12-(1-rise)*.22
  if(art){
-  art.draw(visible,rx,ry,rz,clock,zoom*(1-.83*morph)*(.9+.1*rise)*(1-.25*p),p*.24)
-  if(!sc.classList.contains('rendered')){sc.classList.add('rendered');canvas.tabIndex=0}
+  // Resizing clears WebGL. Always redraw in the same animation frame.
   if(dt>.027&&initial>.4&&canvas.width>496)warned++
   else warned=Math.max(0,warned-.12)
-  if(warned>6){budget=Math.round(canvas.width*.8);size();warned=0}
+  if(warned>6){budget=Math.round(canvas.width*.8);dirtySize=true;warned=0}
+  if(dirtySize){size();dirtySize=false}
+  art.draw(visible,rx,ry,rz,clock,zoom*(1-.83*morph)*(.9+.1*rise)*(1-.25*p),p*.24)
+  if(!sc.classList.contains('rendered')){sc.classList.add('rendered');canvas.tabIndex=0}
  }else{
   poster.style.transform='perspective(950px) rotateY('+Math.sin(tiltY)*22+'deg) rotateZ('+(rz-z+tiltY*.6)+'rad) scale('+(1+p*.22)+')'
  }
@@ -330,7 +333,7 @@ function resize(){
   if(anchor)anchor.scrollIntoView({behavior:'instant'})
   else if(below)window.scrollBy({top:piece.offsetHeight-old,behavior:'instant'})
  }
- if(art)size()
+ dirtySize=true
  update()
 }
 function movement(value){

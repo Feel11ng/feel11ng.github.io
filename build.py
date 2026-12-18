@@ -45,7 +45,7 @@ for i in [0,1]:
   schema={'@context':'https://schema.org','@type':'CollectionPage' if slug=='apps/' else ('WebPage' if slug else 'WebSite'),'url':url,'name':title if slug else 'Feelven','inLanguage':lang,'description':desc,'publisher':{'@type':'Organization','name':'Feelven','url':base+'/','logo':base+'/static/mark.svg','sameAs':['https://github.com/Feel11ng']}}
   if slug!='support/':schema['mainEntity']={'@type':'ItemList','itemListElement':[{'@type':'ListItem','position':j+1,'name':a['name'],'url':base+a['path']+root[1:]} for j,a in enumerate(apps)]}
   def link(s,t):return f'<a href="{root+s}" '+('aria-current="page"' if slug==s else '')+'>'+t+'</a>'
-  scripts='<link rel="stylesheet" href="/static/flow.css"><script defer src="/static/flow.js"></script>' if slug else '<link rel="stylesheet" href="/static/studio.css?v=1"><script defer src="/static/metal.js?v=1"></script><script defer src="/static/studio.js?v=1"></script>'
+  scripts='<link rel="stylesheet" href="/static/flow.css"><script defer src="/static/flow.js"></script>' if slug else '<link rel="stylesheet" href="/static/studio.css?v=1"><script defer src="/static/metal.js?v=1"></script><script defer src="/static/studio.js?v=2"></script>'
   cover='share.png' if slug else 'cover-'+lang+'.png'
   locale=Path('static/locale.js').read_text(encoding='utf8')
   tail='' if slug else f'<div class="bigword" aria-hidden="true">{mark}</div>'
