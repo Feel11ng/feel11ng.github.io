@@ -49,28 +49,77 @@ for i in [0,1]:
 <html lang="{lang}"><head>
 <meta name="google-site-verification" content="9SL-gMPiESFPFKe8bsJ38tfBBQdpNjD-kuvklPh8fA0"><meta name="yandex-verification" content="8e091088b15c58bc">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title><meta name="description" content="{desc}"><meta name="theme-color" content="#0b0c0d">
+<title>{title}</title><meta name="description" content="{desc}"><meta name="theme-color" content="#030405">
 <link rel="canonical" href="{url}"><link rel="alternate" hreflang="en" href="{base}/{slug}"><link rel="alternate" hreflang="ru" href="{base}/ru/{slug}"><link rel="alternate" hreflang="x-default" href="{base}/{slug}">
 <meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:url" content="{url}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{base}/static/share.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/static/mark.svg"><link rel="stylesheet" href="/static/site.css"><script defer src="/static/site.js"></script>
+<link rel="icon" href="/static/mark.svg"><link rel="stylesheet" href="/static/flow.css"><script defer src="/static/flow.js"></script>
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head>
-<body><header><nav><a href="{root}">{logo}</a><div class="links">{link('',home)}{link('apps/',appsname)}<a href="https://github.com/Feel11ng">GitHub {ext}</a></div>
+<body class="{l('en','ru')} {'interior' if slug else 'home'}"><header><nav><a href="{root}">{logo}</a><div class="links">{link('apps/',appsname)}<a href="{root}#studio">{l('Studio','Студия')}</a><a href="https://github.com/Feel11ng">GitHub {ext}</a></div>
 <a class="language" href="{alt}" hreflang="{l('ru','en')}">{globe} {l('RU','EN')}</a>
 <a class="donate" href="{support}">{heart} {dev}</a></nav></header>
 <main>{body}</main>
-<footer><a href="{root}">{logo}</a><span>© Feelven</span><a href="{appslink}">{appsname}</a><a href="{support}">{dev}</a><a href="https://github.com/Feel11ng">GitHub {ext}</a></footer>
+<footer><a href="{root}">{logo}</a><span>Small footprint. Big impact.</span><a href="{appslink}">{appsname}</a><a href="{support}">{dev}</a><a href="https://github.com/Feel11ng">GitHub {ext}</a></footer>
 </body></html>""")
- art="""<div class="art" aria-hidden="true"><div class="mesh"></div><div class="stack"><div class="piece base"></div><div class="piece core"></div><div class="piece lid"></div></div><i></i><i></i><i></i><i></i></div>"""
- page('',l('Feelven — Lightweight software · ExitEcho','Feelven — лёгкие программы для компьютера · ExitEcho'),l('Discover ExitEcho and other software by Feelven. Browse apps, see how they work and download releases from GitHub.','Каталог программ Feelven. Скачайте ExitEcho для Windows, посмотрите демонстрацию и узнайте, что нового в последней версии.'),f"""
-<section class="hero"><div class="intro"><div class="label"><em></em>{studio}</div>
-<h1>Small footprint.<br><b>Big impact.</b></h1>
-<p>{l('Lightweight apps that do one job well and leave your computer’s resources to you.','Лёгкие программы, которые решают конкретные задачи и бережно расходуют ресурсы компьютера.')}</p>
-<div class="actions"><a class="btn" href="{appslink}">{l('Browse apps','Все программы')} {arr}</a><a href="{apps[0]['path']+root[1:]}">{apps[0]['name']} {ext}</a></div></div>{art}</section>
-<section class="featured"><div class="heading"><h2>{l('Featured app','В центре внимания')}</h2><a href="{appslink}">{l('All apps','Каталог')} {arr}</a></div>{card(apps[0])}</section>
-<section class="about"><div><div class="label"><em></em>Feelven</div><h2>{l('Behind the apps','Кто за этим стоит')}</h2></div><div><p>{l('I’m Feel11ng, the developer behind Feelven. ExitEcho started with a question. Why was I still opening Task Manager to check whether an app had really closed?','Я Feel11ng, разработчик Feelven. Всё началось с простого вопроса. Почему после закрытия программы мне приходится открывать диспетчер задач, чтобы убедиться, что она действительно закрылась?')}</p><a href="{support}">{heart} {l('Support development','Поддержать разработку')}</a></div></section>""")
+ play=icon('M7 4 20 12 7 20Z')
+ down=icon('M12 3v18m-7-7 7 7 7-7')
+ stage=['Window','Processes','ExitEcho'] if not i else ['Окно','Процессы','ExitEcho']
+ captions=l([('Close the window.','Sometimes a click on × only hides the window. The app can keep running in the background.'),('Still running.','In this example, two processes are still using 89 MB of RAM. ExitEcho shows you exactly what stayed behind.'),('You decide.','Check memory usage, ignore an app or set a rule to close it. Nothing closes automatically by default.')],[('Закрыли окно.','Иногда крестик только скрывает окно. Сама программа продолжает работать в фоне.'),('Процессы остались.','В этом примере два процесса всё ещё занимают 89 МБ памяти. ExitEcho покажет, что осталось работать.'),('Решаете вы.','Проверьте расход памяти, добавьте программу в исключения или настройте правило. По умолчанию ExitEcho ничего не закрывает.')])
+ a=next(x for x in apps if x['name']=='ExitEcho')
+ product=a['path']+root[1:]
+ scene=''.join(f'<div class="caption"><h2>{head}</h2><p>{line}</p></div>' for head,line in captions)
+ tabs=''.join(f'<button data-go="{j}" aria-pressed="{str(j==0).lower()}"><span>0{j+1}</span> {text}</button>' for j,text in enumerate(stage))
+ mark=Path('static/word.svg').read_text(encoding='utf8')
+ page('',l('Feelven — Independent software studio · ExitEcho','Feelven — независимая студия разработки · ExitEcho'),l('Lightweight apps by Feelven. Explore ExitEcho for Windows, watch the demo and download releases from GitHub.','Каталог программ Feelven. Скачайте ExitEcho для Windows, посмотрите демонстрацию и узнайте, что нового в последней версии.'),f"""
+<div class="overture"><section class="hero">
+<div class="ocean" aria-hidden="true"><img fetchpriority="high" src="/static/sea.webp" alt=""><canvas></canvas></div>
+<div class="intro">
+<div class="label"><em></em>{studio}</div>
+<h1 aria-label="Feelven">{mark}</h1>
+<p>Small footprint. Big impact.</p>
+<div class="actions"><a class="btn" href="{appslink}">{l('Browse apps','Все программы')}{arr}</a>
+<a class="watch" href="{product}#tour" data-film="{a['path']}media/{lang}.mp4">{play} {l('Watch ExitEcho','Видео об ExitEcho')}</a></div>
+</div>
+<div class="controls"><a class="scroll" href="#exitecho">{down}<span>{l('Scroll to explore','Листайте вниз')}</span></a>
+<button id="motion" hidden aria-pressed="true" aria-label="{l('Motion','Анимация')}"><i></i><i></i><i></i><i></i><i></i><span>{l('Motion','Анимация')}</span></button></div>
+</section></div>
+<div id="exitecho" class="feature" data-repo="{a['repo']}" data-step="0">
+<section class="reel">
+ <div class="featurebar"><a href="{product}"><img width="42" height="42" src="/static/{a['icon']}" alt="">ExitEcho <small>{a['version']}</small></a>
+ <a class="stats" href="https://github.com/{a['repo']}/releases">{l('Releases','Релизы')} {ext}</a></div>
+ <div class="demo">
+  <div class="story"><div class="label">Windows <span>/</span> {l('System utilities','Системные утилиты')}</div>
+  <div class="captions">{scene}</div>
+  <a class="btn" href="{product}">{l('Explore ExitEcho','Открыть ExitEcho')}{arr}</a></div>
+  <div class="display">
+  <div class="halo"></div>
+  <div class="window">
+   <div class="bar"><span class="square"></span>DemoApp <button data-go="1" aria-label="{l('Close sample window','Закрыть окно примера')}">×</button></div>
+   <div class="rings">{''.join(f'<i style="--j:{j}"></i>' for j in range(26))}</div>
+   <svg class="cursor" viewBox="0 0 42 46" fill="white" stroke="black" stroke-width="2" aria-hidden="true"><path d="M5 3 35 27 21 28 15 42Z"/></svg>
+  </div>
+  <div class="residual">
+    <div class="measure"><span>89</span> {l('MB','МБ')} <sup>RAM</sup></div>
+    <div class="proc"><div class="square"></div>DemoApp.exe <b>61 {l('MB','МБ')}</b></div>
+    <div class="proc"><div class="square"></div>Helper.exe <b>28 {l('MB','МБ')}</b></div>
+    <div class="note">{l('Demo data','Демонстрационные данные')}</div>
+  </div>
+  <a class="actual" href="{product}#tour"><img width="2120" height="1440" loading="lazy" src="/static/{a['screen'][i]}" alt="{l('ExitEcho screenshots','Скриншоты ExitEcho')}"></a>
+  </div>
+ </div>
+ <div class="steps">{tabs}</div>
+</section></div>
+<section id="studio" class="about">
+<div class="aboutinner"><div class="stencil" aria-hidden="true"></div>
+<div class="bio"><div class="label"><em></em>{l('Behind Feelven','Кто за этим стоит')}</div>
+<h2>{l('Hi, I’m Feel11ng.','Привет, я Feel11ng.')}</h2>
+<p>{l('I built ExitEcho because I was tired of opening Task Manager to check whether an app had really closed.','Я сделал ExitEcho, потому что устал открывать диспетчер задач, чтобы проверить, действительно ли закрылась программа.')}</p>
+<p>{l('Feelven is where I share the tools I build for myself. I want them to run well even on the oldest computer in the house.','В Feelven я собираю инструменты, которыми пользуюсь сам. Хочу, чтобы они хорошо работали даже на самом старом компьютере в доме.')}</p>
+<div class="actions"><a class="btn" href="{support}">{heart}{l('Support my work','Поддержать разработку')}</a><a href="https://github.com/Feel11ng">GitHub {ext}</a></div>
+</div></div></section>
+<dialog aria-label="ExitEcho"><button class="dismiss" aria-label="{l('Close','Закрыть')}">×</button><video controls playsinline preload="none"></video></dialog>""")
  def select(key,alltext,items):return f'<select id="{key}" aria-label="{alltext}"><option value="">{alltext}</option>'+''.join(f'<option>{html.escape(k)}</option>' for k in sorted(set(items)))+'</select>'
  page('apps/',l('Apps by Feelven — Software catalog','Программы Feelven — каталог'),l('Filter Feelven software by platform or category. Find ExitEcho for Windows and the latest GitHub releases.','Выберите платформу и категорию в каталоге Feelven. Найдите ExitEcho для Windows, инструкции и свежие релизы GitHub.'),f"""
-<section class="sub"><div class="label"><em></em>Feelven / {l('Catalog','Каталог')}</div><h1>{l('All apps','Программы')}<b>.</b></h1>
+<div class="banner" aria-hidden="true"></div><section class="sub"><div class="label"><em></em>Feelven / {l('Catalog','Каталог')}</div><h1>{l('All apps','Программы')}<b>.</b></h1>
 <div class="filters"><label>{search}<input type="search" aria-label="{l('Search','Поиск')}" placeholder="{l('Search apps','Поиск программ')}"></label>
 {select('platform',l('All platforms','Все платформы'),[x for a in apps for x in a['platforms']])}
 {select('category',l('All categories','Все категории'),[a['category'][i] for a in apps])}</div>
@@ -78,7 +127,7 @@ for i in [0,1]:
  def pay(name,path,text,qr):
   return f'<article class="pay"><h2>{name}</h2><p>{text}</p><img src="/static/{qr}.svg" alt="QR · {name}"><a class="btn" href="{path}">{l("Open","Открыть")} {name} {ext}</a></article>'
  page('support/',l('Support Feelven — Independent software','Поддержать Feelven — помощь разработчику'),l('Support independent software development at Feelven through T-Bank or Lava.top.','Добровольная поддержка разработки Feelven через Т-Банк или Lava.top.'),f"""
-<section class="sub"><div class="label"><em></em>Feelven / {l('Support','Поддержка')}</div><h1>{l('Support Feelven','Поддержать Feelven')}<b>.</b></h1><p>{l('Donations help me test on more computers and release updates. Choose any amount on the payment page. ExitEcho stays free.','Поддержка помогает мне тестировать программы на разных компьютерах и выпускать обновления. Сумму вы выбираете сами. ExitEcho остаётся бесплатной.')}</p>
+<div class="banner" aria-hidden="true"></div><section class="sub"><div class="label"><em></em>Feelven / {l('Support','Поддержка')}</div><h1>{l('Support Feelven','Поддержать Feelven')}<b>.</b></h1><p>{l('Donations help me test on more computers and release updates. Choose any amount on the payment page. ExitEcho stays free.','Поддержка помогает мне тестировать программы на разных компьютерах и выпускать обновления. Сумму вы выбираете сами. ExitEcho остаётся бесплатной.')}</p>
 <div class="payments">{pay(l('T-Bank','Т-Банк'),'https://t.tb.ru/pm_short/1ER5hCKfK1O',l('For transfers in Russia. Check the recipient before confirming.','Для переводов в России. Перед подтверждением проверьте получателя.'),'tbank')}
 {pay('Lava.top','https://app.lava.top/feel11ng',l('Open the Donations tab. Payment methods vary by country.','Откройте вкладку «Донаты». Способы оплаты зависят от страны.'),'lava')}</div>
 <p>{l('You can also help by sharing an app or reporting a bug on GitHub.','Ещё можно рассказать о программе друзьям или сообщить об ошибке на GitHub.')}</p></section>""")
