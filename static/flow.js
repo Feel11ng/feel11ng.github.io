@@ -207,7 +207,8 @@ function direct(){
    path.style.opacity=1-amount
   })
   ocean.style.transform='translate3d(0,'+(fold*37)+'%,0) scale('+(1+fold*.3)+','+(1-.97*fold)+')'
-  ocean.style.opacity=1-smooth((p-.72)/.28)
+  // Retain the nearly invisible layer until it leaves the viewport to avoid a GPU upload on reverse scroll.
+  ocean.style.opacity=1-.99*smooth((p-.72)/.28)
  }
  function queue(){if(!scrollFrame)scrollFrame=requestAnimationFrame(update)}
  function resize(){
@@ -251,7 +252,7 @@ function direct(){
   ocean.classList.toggle('live',live)
   if(!live){
    cancelAnimationFrame(raf);raf=prev=0
-   ocean.classList.remove('ready')
+   if(!enabled)ocean.classList.remove('ready')
    return
   }
   if(!pending){
