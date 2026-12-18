@@ -89,7 +89,7 @@ for i in [0,1]:
 <link rel="canonical" href="{url}"><link rel="alternate" hreflang="en" href="{base}/{slug}"><link rel="alternate" hreflang="ru" href="{base}/ru/{slug}"><link rel="alternate" hreflang="x-default" href="{base}/{slug}">
 <meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:url" content="{url}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{base}/static/{cover}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/static/mark.svg"><script>{locale}</script>{js}
-<script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head>
+<script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script><script defer src="/static/metrics.js?v=1"></script></head>
 <body class="{l('en','ru')} {'interior' if slug else 'home'}"><header><nav><a href="{root}">{logo}</a><div class="links" id="navlinks">{link('apps/',appsname)}<a href="{root}#studio">{l('Studio','Студия')}</a><a href="https://github.com/Feel11ng">GitHub {ext}</a></div>
 <a class="language" title="{l('Switch to Russian · Automatic language uses browser settings and IP country via GeoJS','Переключить на английский · Автовыбор по языку браузера и стране IP через GeoJS')}" href="{alt}" hreflang="{l('ru','en')}">{globe} {l('RU','EN')}</a>
 <a class="donate" aria-label="{dev}" href="{support}"{active}>{heart}<span>{dev}</span></a><button type="button" class="menu" aria-label="{l('Menu','Меню')}" aria-controls="navlinks" aria-expanded="false">{icon('M3 8h18M3 16h18')}</button></nav></header>
