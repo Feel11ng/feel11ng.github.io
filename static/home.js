@@ -2,13 +2,20 @@
 const hero=$('.hero'), piece=$('#exitecho'), room=$('.theatre')
 const strap=$('.pass'), card=$('.badge'), studio=$('#studio')
 const tabs=[...document.querySelectorAll('.tabs button')], views=[...document.querySelectorAll('.stack img')]
+// Warm the incoming screenshots once near the tour, without delaying first paint.
+const warm=new IntersectionObserver(entries=>{
+ if(!entries.some(e=>e.isIntersecting))return
+ warm.disconnect()
+ for(const view of views)if(!view.complete&&view.decode)view.decode().catch(()=>{})
+},{rootMargin:'75% 0px'})
+warm.observe(piece)
 const hand={x:0,y:0}
 const observe=(el,fn)=>new IntersectionObserver(entries=>fn(entries.at(-1).isIntersecting)).observe(el)
 const motion=$('#motion')
 let on=!mode.matches, angle=-.23,velocity=0,spring=false,pointer=null,studioLive=false
 let pending=0,previous=0
 function wake(){
- if(!document.hidden&&on&&studioLive&&spring&&!pending&&pointer===null){
+ if(visibleSpring()&&!pending&&pointer===null){
   pending=requestAnimationFrame(t=>{
    pending=0
    if(visibleSpring()){
@@ -19,7 +26,8 @@ function wake(){
   })
  }
 }
-function visibleSpring(){return on&&studioLive&&spring&&!document.hidden}
+function visibleSpring(){return on&&studioLive&&spring&&!document.hidden&&!film.open}
+film.addEventListener('close',wake)
 document.addEventListener('visibilitychange',wake)
 observe(hero,active=>hero.classList.toggle('live',active))
 
@@ -74,6 +82,7 @@ card.onkeydown=e=>{
  spring=true;wake()
 }
 
+let copyAnimation,shotAnimation
 let current=0,start=0,travel=0,strapHeight=0,chosenAt=null
 function select(i){
  if(current===i)return
@@ -87,10 +96,10 @@ function select(i){
  const copy=$('.explanation')
  copy.textContent=tabs[i].dataset.note
  if(on){
-  copy.getAnimations().forEach(a=>a.cancel())
-  copy.animate([{opacity:.15,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:380,easing:'ease-out'})
-  for(const view of views)for(const a of view.getAnimations())if(!a.transitionProperty)a.cancel()
-  views[i].animate([{opacity:.18,translate:'0 -10%',rotate:'-3deg'},{opacity:1,translate:'0 0',rotate:'0deg'}],{duration:560,easing:'cubic-bezier(.15,.83,.23,1)'})
+  copyAnimation?.cancel()
+  copyAnimation=copy.animate([{opacity:.15,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:380,easing:'ease-out'})
+  shotAnimation?.cancel()
+  shotAnimation=views[i].animate([{opacity:.18,translate:'0 -10%',rotate:'-3deg'},{opacity:1,translate:'0 0',rotate:'0deg'}],{duration:560,easing:'cubic-bezier(.15,.83,.23,1)'})
  }
 }
 // All geometry is measured on resize. Scrolling only changes the UI twice per tour.
@@ -129,12 +138,12 @@ motionMode(on)
 
 const hint=$('.drag-hint span'), original=hint.textContent
 const hints=html.lang==='ru'?
- ['GitHub · ExitEcho','Открыть каталог','ExitEcho · 18 секунд','Поддержать разработку']:
- ['GitHub · ExitEcho','Browse all apps','ExitEcho · 18 seconds','Support development']
+ ['GitHub · ExitEcho','Открыть каталог','ExitEcho · 24 секунды','Поддержать разработку']:
+ ['GitHub · ExitEcho','Browse all apps','ExitEcho · 24 seconds','Support development']
 function showHint(text){
  if(hint.textContent===text)return
  hint.textContent=text
- if(on&&hint.getClientRects().length){
+ if(on&&innerWidth>960){
   hint.getAnimations().forEach(a=>a.cancel())
   hint.animate([{opacity:.3,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:195})
  }

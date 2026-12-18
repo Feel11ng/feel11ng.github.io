@@ -48,7 +48,7 @@ for i in [0,1]:
   portable=a.get('portable')
   get=f'<a class="button install" href="{releases}/latest/download/{install}">{download}{l("Download x64","Скачать x64")}</a>' if install else ''
   alt=f'<a href="{releases}/latest/download/{portable}">{l("Portable ZIP","Без установки · ZIP")} {download}</a>' if portable else ''
-  movie=f'<a href="{link}#tour" class="watch" data-film="{a["path"]}media/{lang}.mp4">{play} {l("Watch demo","Видео")} · 0:18</a>' if name=='ExitEcho' else ''
+  movie=f'<a href="{link}#tour" class="watch" data-film="{a["path"]}media/{lang}.mp4?v=2">{play} {l("Watch demo","Видео")} · 0:24</a>' if name=='ExitEcho' else ''
   note=f'<p class="safety">{l("Unsigned installer. Check the SHA-256 hash on","Установщик без цифровой подписи. Сверьте SHA‑256 на")} <a href="{releases}/latest">GitHub {ext}</a></p>' if install else ''
   return f"""<article class="listing" data-keywords="{keywords}" data-platforms="{','.join(a['platforms'])}" data-category="{category}" data-repo="{a['repo']}">
 <div class="listing-art" aria-hidden="true"></div>
@@ -80,7 +80,7 @@ for i in [0,1]:
   cover=tag+'-'+lang+'.png'
   locale=Path('static/locale.js').read_text(encoding='utf8')
   active=' aria-current="page"' if slug=='support/' else ''
-  js=scripts+f'<script defer src="/static/{bundle}.js?v=1"></script>'
+  js=scripts+f'<script defer src="/static/{bundle}.js?v=2"></script>'
   save(path[1:]+'index.html',f"""<!doctype html>
 <html lang="{lang}"><head>
 <meta name="google-site-verification" content="9SL-gMPiESFPFKe8bsJ38tfBBQdpNjD-kuvklPh8fA0"><meta name="yandex-verification" content="8e091088b15c58bc">
@@ -101,8 +101,8 @@ for i in [0,1]:
  a=next(x for x in apps if x['name']=='ExitEcho')
  product=a['path']+root[1:]
  repo='https://github.com/'+a['repo']
- scripts='<link rel="stylesheet" href="/static/showcase.css?v=1"><script defer src="/static/common.js?v=1"></script>'
- cinema=f'<dialog id="film" aria-label="ExitEcho"><button class="dismiss" aria-label="{l("Close","Закрыть")}">×</button><video controls playsinline preload="none"></video></dialog>'
+ scripts='<link rel="stylesheet" href="/static/showcase.css?v=2"><script defer src="/static/common.js?v=2"></script>'
+ cinema=f'<dialog id="film" aria-label="ExitEcho"><button class="dismiss" aria-label="{l("Close","Закрыть")}">×</button><video width="1920" height="1080" controls playsinline preload="none"></video></dialog>'
  motion=f'<button id="motion" aria-pressed="true" aria-label="{l("Motion","Анимация")}"><i></i><i></i><i></i><i></i><i></i><span>{l("Motion","Анимация")}</span></button>'
  chips=[(1,code,l('Source','Код'),repo,'source'),(2,grid,appsname,appslink,'catalog'),(3,play,l('Demo','Демо'),product+'#tour','watch'),(1,heart,l('Support','Поддержка'),support,'fund')]
  def key(n,data):
@@ -110,7 +110,7 @@ for i in [0,1]:
   x,y=n%2*2-1,n//2*2-1
   X=50+(x*.927025+y*.375)/6.35*100
   Y=50+((-x*.375+y*.927025)*.775-.255)/6.35*100
-  attrs='data-film="'+a['path']+'media/'+lang+'.mp4"' if kind=='watch' else ''
+  attrs='data-film="'+a['path']+'media/'+lang+'.mp4?v=2"' if kind=='watch' else ''
   desc=[l('ExitEcho source code','Исходный код ExitEcho'),appsname,l('Watch the ExitEcho demo','Демо ExitEcho'),dev][n]
   return f'<a class="key {kind}" {attrs} href="{href}" aria-label="{desc}" style="--x:{X:.4f}%;--y:{Y:.4f}%;--delay:{n*52}ms"><img src="/static/cap{surface}.webp" width="840" height="840" alt=""><span class="legend">{sign}<span>{label}</span></span></a>'
  keys=''.join(key(n,d) for n,d in enumerate(chips))
