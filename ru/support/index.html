@@ -5,10 +5,64 @@
 <title>Поддержать Feelven — помощь разработчику</title><meta name="description" content="Добровольная поддержка разработки Feelven через Т-Банк или Lava.top."><meta name="theme-color" content="#030405">
 <link rel="canonical" href="https://feel11ng.github.io/ru/support/"><link rel="alternate" hreflang="en" href="https://feel11ng.github.io/support/"><link rel="alternate" hreflang="ru" href="https://feel11ng.github.io/ru/support/"><link rel="alternate" hreflang="x-default" href="https://feel11ng.github.io/support/">
 <meta property="og:type" content="website"><meta property="og:title" content="Поддержать Feelven — помощь разработчику"><meta property="og:url" content="https://feel11ng.github.io/ru/support/"><meta property="og:description" content="Добровольная поддержка разработки Feelven через Т-Банк или Lava.top."><meta property="og:image" content="https://feel11ng.github.io/static/share.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/static/mark.svg"><link rel="stylesheet" href="/static/flow.css"><script defer src="/static/flow.js"></script>
+<link rel="icon" href="/static/mark.svg"><script>// A direct Russian URL always wins. The site root also accepts ?lang=en or ?lang=ru.
+(()=>{
+ const key='feelven:language',visit=key+':visit'
+ function store(lang){
+  try{localStorage.setItem(key,lang)}catch{}
+  try{sessionStorage.setItem(visit,lang)}catch{}
+ }
+ let active=true
+ document.addEventListener('click',event=>{
+  const link=event.target.closest('a.language')
+  if(!link)return
+  active=false
+  const to=link.hreflang
+  store(to)
+  const target=new URL(link.href)
+  target.search=location.search
+  target.searchParams.delete('lang')
+  target.hash=location.hash
+  try{if(localStorage.getItem(key)!==to)target.searchParams.set('lang',to)}
+  catch{target.searchParams.set('lang',to)}
+  link.href=target.href
+ },true)
+ if(location.pathname!=='/')return
+ const url=new URL(location.href)
+ function russian(){
+  if(!active)return
+  active=false
+  url.pathname='/ru/'
+  location.replace(url.href)
+ }
+ const explicit=url.searchParams.get('lang')
+ let choice
+ if(['ru','en'].includes(explicit)){choice=explicit;store(choice)}
+ try{choice=choice||localStorage.getItem(key)||sessionStorage.getItem(visit)}catch{}
+ if(choice==='en')return
+ if(choice==='ru'||/^ru(-|$)/i.test(navigator.language))return russian()
+ // Skip the country lookup on repeat visits, on non-HTTP previews and after interaction.
+ if(location.protocol!=='https:'&&location.hostname!=='127.0.0.1'&&location.hostname!=='localhost')return
+ const cancel=()=>{active=false}
+ for(const type of ['pointerdown','keydown','wheel','touchstart','pagehide'])
+  addEventListener(type,cancel,{once:true,passive:true})
+ const fallback=()=>/^ru(-|$)/i.test((navigator.languages||[]).find(x=>/^(ru|en)(-|$)/i.test(x))||'')
+ function resolve(ru){
+  if(!active)return
+  try{sessionStorage.setItem(visit,ru?'ru':'en')}catch{}
+  if(ru)russian()
+ }
+ if(!window.fetch||!window.AbortController)return resolve(fallback())
+ const controller=new AbortController()
+ const timer=setTimeout(()=>controller.abort(),1050)
+ fetch('https://get.geojs.io/v1/ip/country',{credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal})
+  .then(r=>r.ok?r.text():'').then(country=>resolve(country.trim()==='RU'||fallback()))
+  .catch(()=>resolve(fallback())).finally(()=>clearTimeout(timer))
+})()
+</script><link rel="stylesheet" href="/static/flow.css"><script defer src="/static/flow.js"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://feel11ng.github.io/ru/support/", "name": "Поддержать Feelven — помощь разработчику", "inLanguage": "ru", "description": "Добровольная поддержка разработки Feelven через Т-Банк или Lava.top.", "publisher": {"@type": "Organization", "name": "Feelven", "url": "https://feel11ng.github.io/", "logo": "https://feel11ng.github.io/static/mark.svg", "sameAs": ["https://github.com/Feel11ng"]}}</script></head>
 <body class="ru interior"><header><nav><a href="/ru/"><img class="logo" src="/static/logo.svg" alt="Feelven"></a><div class="links"><a href="/ru/apps/" >Программы</a><a href="/ru/#studio">Студия</a><a href="https://github.com/Feel11ng">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-<a class="language" href="/support/" hreflang="en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12a10 10 0 1 1 20 0 10 10 0 1 1-20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg> EN</a>
+<a class="language" title="Переключить на английский · Автовыбор по языку браузера и стране IP через GeoJS" href="/support/" hreflang="en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12a10 10 0 1 1 20 0 10 10 0 1 1-20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg> EN</a>
 <a class="donate" href="/ru/support/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 3 12C-2 5 7 0 12 6C17 0 26 5 21 12Z"/></svg> Поддержать</a></nav></header>
 <main>
 <div class="banner" aria-hidden="true"></div><section class="sub"><div class="label"><em></em>Feelven / Поддержка</div><h1>Поддержать Feelven<b>.</b></h1><p>Поддержка помогает мне тестировать программы на разных компьютерах и выпускать обновления. Сумму вы выбираете сами. ExitEcho остаётся бесплатной.</p>

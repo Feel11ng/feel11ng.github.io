@@ -2,61 +2,134 @@
 <html lang="ru"><head>
 <meta name="google-site-verification" content="9SL-gMPiESFPFKe8bsJ38tfBBQdpNjD-kuvklPh8fA0"><meta name="yandex-verification" content="8e091088b15c58bc">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Feelven — независимая студия разработки · ExitEcho</title><meta name="description" content="Каталог программ Feelven. Скачайте ExitEcho для Windows, посмотрите демонстрацию и узнайте, что нового в последней версии."><meta name="theme-color" content="#030405">
+<title>Feelven Studio — независимая студия разработки · ExitEcho</title><meta name="description" content="Лёгкие программы от Feelven Studio. Попробуйте ExitEcho для Windows, посмотрите демонстрацию и скачайте последнюю версию с GitHub."><meta name="theme-color" content="#030405">
 <link rel="canonical" href="https://feel11ng.github.io/ru/"><link rel="alternate" hreflang="en" href="https://feel11ng.github.io/"><link rel="alternate" hreflang="ru" href="https://feel11ng.github.io/ru/"><link rel="alternate" hreflang="x-default" href="https://feel11ng.github.io/">
-<meta property="og:type" content="website"><meta property="og:title" content="Feelven — независимая студия разработки · ExitEcho"><meta property="og:url" content="https://feel11ng.github.io/ru/"><meta property="og:description" content="Каталог программ Feelven. Скачайте ExitEcho для Windows, посмотрите демонстрацию и узнайте, что нового в последней версии."><meta property="og:image" content="https://feel11ng.github.io/static/share.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/static/mark.svg"><link rel="stylesheet" href="/static/flow.css"><script defer src="/static/flow.js"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "url": "https://feel11ng.github.io/ru/", "name": "Feelven", "inLanguage": "ru", "description": "Каталог программ Feelven. Скачайте ExitEcho для Windows, посмотрите демонстрацию и узнайте, что нового в последней версии.", "publisher": {"@type": "Organization", "name": "Feelven", "url": "https://feel11ng.github.io/", "logo": "https://feel11ng.github.io/static/mark.svg", "sameAs": ["https://github.com/Feel11ng"]}, "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ExitEcho", "url": "https://feel11ng.github.io/ExitEcho/ru/"}]}}</script></head>
+<meta property="og:type" content="website"><meta property="og:title" content="Feelven Studio — независимая студия разработки · ExitEcho"><meta property="og:url" content="https://feel11ng.github.io/ru/"><meta property="og:description" content="Лёгкие программы от Feelven Studio. Попробуйте ExitEcho для Windows, посмотрите демонстрацию и скачайте последнюю версию с GitHub."><meta property="og:image" content="https://feel11ng.github.io/static/cover-ru.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/static/mark.svg"><script>// A direct Russian URL always wins. The site root also accepts ?lang=en or ?lang=ru.
+(()=>{
+ const key='feelven:language',visit=key+':visit'
+ function store(lang){
+  try{localStorage.setItem(key,lang)}catch{}
+  try{sessionStorage.setItem(visit,lang)}catch{}
+ }
+ let active=true
+ document.addEventListener('click',event=>{
+  const link=event.target.closest('a.language')
+  if(!link)return
+  active=false
+  const to=link.hreflang
+  store(to)
+  const target=new URL(link.href)
+  target.search=location.search
+  target.searchParams.delete('lang')
+  target.hash=location.hash
+  try{if(localStorage.getItem(key)!==to)target.searchParams.set('lang',to)}
+  catch{target.searchParams.set('lang',to)}
+  link.href=target.href
+ },true)
+ if(location.pathname!=='/')return
+ const url=new URL(location.href)
+ function russian(){
+  if(!active)return
+  active=false
+  url.pathname='/ru/'
+  location.replace(url.href)
+ }
+ const explicit=url.searchParams.get('lang')
+ let choice
+ if(['ru','en'].includes(explicit)){choice=explicit;store(choice)}
+ try{choice=choice||localStorage.getItem(key)||sessionStorage.getItem(visit)}catch{}
+ if(choice==='en')return
+ if(choice==='ru'||/^ru(-|$)/i.test(navigator.language))return russian()
+ // Skip the country lookup on repeat visits, on non-HTTP previews and after interaction.
+ if(location.protocol!=='https:'&&location.hostname!=='127.0.0.1'&&location.hostname!=='localhost')return
+ const cancel=()=>{active=false}
+ for(const type of ['pointerdown','keydown','wheel','touchstart','pagehide'])
+  addEventListener(type,cancel,{once:true,passive:true})
+ const fallback=()=>/^ru(-|$)/i.test((navigator.languages||[]).find(x=>/^(ru|en)(-|$)/i.test(x))||'')
+ function resolve(ru){
+  if(!active)return
+  try{sessionStorage.setItem(visit,ru?'ru':'en')}catch{}
+  if(ru)russian()
+ }
+ if(!window.fetch||!window.AbortController)return resolve(fallback())
+ const controller=new AbortController()
+ const timer=setTimeout(()=>controller.abort(),1050)
+ fetch('https://get.geojs.io/v1/ip/country',{credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal})
+  .then(r=>r.ok?r.text():'').then(country=>resolve(country.trim()==='RU'||fallback()))
+  .catch(()=>resolve(fallback())).finally(()=>clearTimeout(timer))
+})()
+</script><link rel="stylesheet" href="/static/studio.css?v=1"><script defer src="/static/metal.js?v=1"></script><script defer src="/static/studio.js?v=1"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "url": "https://feel11ng.github.io/ru/", "name": "Feelven", "inLanguage": "ru", "description": "Лёгкие программы от Feelven Studio. Попробуйте ExitEcho для Windows, посмотрите демонстрацию и скачайте последнюю версию с GitHub.", "publisher": {"@type": "Organization", "name": "Feelven", "url": "https://feel11ng.github.io/", "logo": "https://feel11ng.github.io/static/mark.svg", "sameAs": ["https://github.com/Feel11ng"]}, "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ExitEcho", "url": "https://feel11ng.github.io/ExitEcho/ru/"}]}}</script></head>
 <body class="ru home"><header><nav><a href="/ru/"><img class="logo" src="/static/logo.svg" alt="Feelven"></a><div class="links"><a href="/ru/apps/" >Программы</a><a href="/ru/#studio">Студия</a><a href="https://github.com/Feel11ng">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-<a class="language" href="/" hreflang="en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12a10 10 0 1 1 20 0 10 10 0 1 1-20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg> EN</a>
+<a class="language" title="Переключить на английский · Автовыбор по языку браузера и стране IP через GeoJS" href="/" hreflang="en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12a10 10 0 1 1 20 0 10 10 0 1 1-20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg> EN</a>
 <a class="donate" href="/ru/support/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 3 12C-2 5 7 0 12 6C17 0 26 5 21 12Z"/></svg> Поддержать</a></nav></header>
 <main>
-<div class="overture"><section class="hero">
-<div class="ocean" aria-hidden="true"><img fetchpriority="high" src="/static/sea.webp" alt=""><canvas></canvas></div>
-<div class="intro">
-<div class="label"><em></em>Независимая студия разработки</div>
-<h1 aria-label="Feelven"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 302 64" aria-hidden="true"><g fill="currentColor"><g transform="translate(0 0) scale(1) rotate(0)" fill="inherit"><path fill-rule="evenodd" d="M0 2H45V16H16V25H41V39H16V61H0Z" /></g><g transform="translate(45.5 0) scale(1) rotate(0)" fill="inherit"><path fill-rule="evenodd" d="M0 28C0 20 5 16 13 16H33C41 16 46 21 46 29V43H16V49H46Q46 61 34 61H13Q0 61 0 48ZM16 27V38H29V27Z" /></g><g transform="translate(93.5 0) scale(1) rotate(0)" fill="inherit"><path fill-rule="evenodd" d="M0 28C0 20 5 16 13 16H33C41 16 46 21 46 29V43H16V49H46Q46 61 34 61H13Q0 61 0 48ZM16 27V38H29V27Z" /></g><g transform="translate(141.5 0) scale(1) rotate(0)" fill="inherit"><path fill-rule="evenodd" d="M0 0H15V55L0 61Z" /></g><g transform="translate(157 0) scale(1) rotate(0)" fill="inherit"><path fill-rule="evenodd" d="M0 16H17L27 43L38 16H55L35 61H19Z" /></g><g transform="translate(206 0) scale(1) rotate(0)" fill="inherit"><path fill-rule="evenodd" d="M47 42H16Q17 50 24 50Q29 50 31 46H46C43 57 35 62 24 62C10 62 0 53 0 39C0 25 10 15 24 15C38 15 48 25 47 42ZM16 34H32Q31 27 24 27Q17 27 16 34Z" /></g><g transform="translate(255 0) scale(1) rotate(0)" fill="inherit"><path fill-rule="evenodd" d="M0 16H14V21C23 10 44 14 44 32V61H29V36C29 25 14 25 14 36V61H0Z" /></g></g></svg></h1>
-<p>Small footprint. Big impact.</p>
-<div class="actions"><a class="btn" href="/ru/apps/">Все программы<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-<a class="watch" href="/ExitEcho/ru/#tour" data-film="/ExitEcho/media/ru.mp4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 20 12 7 20Z"/></svg> Видео об ExitEcho</a></div>
-</div>
-<div class="controls"><a class="scroll" href="#exitecho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg><span>Листайте вниз</span></a>
-<button id="motion" hidden aria-pressed="true" aria-label="Анимация"><i></i><i></i><i></i><i></i><i></i><span>Анимация</span></button></div>
-</section></div>
-<div id="exitecho" class="feature" data-repo="Feel11ng/ExitEcho" data-step="0">
-<section class="reel">
- <div class="featurebar"><a href="/ExitEcho/ru/"><img width="42" height="42" src="/static/icon-source.png" alt="">ExitEcho <small>v1.0.3</small></a>
- <a class="stats" href="https://github.com/Feel11ng/ExitEcho/releases">Релизы <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
- <div class="demo">
-  <div class="story"><div class="label">Windows <span>/</span> Системные утилиты</div>
-  <div class="captions"><div class="caption"><h2>Закрыли окно.</h2><p>Иногда крестик только скрывает окно. Сама программа продолжает работать в фоне.</p></div><div class="caption"><h2>Процессы остались.</h2><p>В этом примере два процесса всё ещё занимают 89 МБ памяти. ExitEcho покажет, что осталось работать.</p></div><div class="caption"><h2>Решаете вы.</h2><p>Проверьте расход памяти, добавьте программу в исключения или настройте правило. По умолчанию ExitEcho ничего не закрывает.</p></div></div>
-  <a class="btn" href="/ExitEcho/ru/">Открыть ExitEcho<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
-  <div class="display">
-  <div class="halo"></div>
-  <div class="window">
-   <div class="bar"><span class="square"></span>DemoApp <button data-go="1" aria-label="Закрыть окно примера">×</button></div>
-   <div class="rings"><i style="--j:0"></i><i style="--j:1"></i><i style="--j:2"></i><i style="--j:3"></i><i style="--j:4"></i><i style="--j:5"></i><i style="--j:6"></i><i style="--j:7"></i><i style="--j:8"></i><i style="--j:9"></i><i style="--j:10"></i><i style="--j:11"></i><i style="--j:12"></i><i style="--j:13"></i><i style="--j:14"></i><i style="--j:15"></i><i style="--j:16"></i><i style="--j:17"></i><i style="--j:18"></i><i style="--j:19"></i><i style="--j:20"></i><i style="--j:21"></i><i style="--j:22"></i><i style="--j:23"></i><i style="--j:24"></i><i style="--j:25"></i></div>
-   <svg class="cursor" viewBox="0 0 42 46" fill="white" stroke="black" stroke-width="2" aria-hidden="true"><path d="M5 3 35 27 21 28 15 42Z"/></svg>
+<section class="hero" aria-labelledby="name">
+ <div class="frame scene">
+  <div class="hero-copy">
+   <div class="eyebrow"><i></i>Независимая студия разработки</div>
+   <h1 id="name" aria-label="Feelven Studio"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 302 64" aria-hidden="true"><g fill="currentColor"><g transform="translate(0 0) scale(1) rotate(0)" fill="inherit"><path fill-rule="evenodd" d="M0 2H45V16H16V25H41V39H16V61H0Z" /></g><g transform="translate(45.5 0) scale(1) rotate(0)" fill="inherit"><path fill-rule="evenodd" d="M0 28C0 20 5 16 13 16H33C41 16 46 21 46 29V43H16V49H46Q46 61 34 61H13Q0 61 0 48ZM16 27V38H29V27Z" /></g><g transform="translate(93.5 0) scale(1) rotate(0)" fill="inherit"><path fill-rule="evenodd" d="M0 28C0 20 5 16 13 16H33C41 16 46 21 46 29V43H16V49H46Q46 61 34 61H13Q0 61 0 48ZM16 27V38H29V27Z" /></g><g transform="translate(141.5 0) scale(1) rotate(0)" fill="inherit"><path fill-rule="evenodd" d="M0 0H15V55L0 61Z" /></g><g transform="translate(157 0) scale(1) rotate(0)" fill="inherit"><path fill-rule="evenodd" d="M0 16H17L27 43L38 16H55L35 61H19Z" /></g><g transform="translate(206 0) scale(1) rotate(0)" fill="inherit"><path fill-rule="evenodd" d="M47 42H16Q17 50 24 50Q29 50 31 46H46C43 57 35 62 24 62C10 62 0 53 0 39C0 25 10 15 24 15C38 15 48 25 47 42ZM16 34H32Q31 27 24 27Q17 27 16 34Z" /></g><g transform="translate(255 0) scale(1) rotate(0)" fill="inherit"><path fill-rule="evenodd" d="M0 16H14V21C23 10 44 14 44 32V61H29V36C29 25 14 25 14 36V61H0Z" /></g></g></svg></h1>
+   <p class="slogan">Small footprint. <strong>Big impact.</strong></p>
+   <div class="actions"><a class="button" href="#exitecho">К проектам <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+   <a class="watch" href="/ExitEcho/ru/#tour" data-film="/ExitEcho/media/ru.mp4"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 20 12 7 20Z"/></svg></span>Видео об ExitEcho</a></div>
   </div>
-  <div class="residual">
-    <div class="measure"><span>89</span> МБ <sup>RAM</sup></div>
-    <div class="proc"><div class="square"></div>DemoApp.exe <b>61 МБ</b></div>
-    <div class="proc"><div class="square"></div>Helper.exe <b>28 МБ</b></div>
-    <div class="note">Демонстрационные данные</div>
+  <div class="art">
+   <div class="wash"></div>
+   <div id="sculpture" data-form="0" role="group" aria-label="Трёхмерная фигура. Вращайте мышью или клавишами со стрелками.">
+    <img class="poster" fetchpriority="high" src="/static/study-0.webp" alt="">
+    <canvas tabindex="0" aria-label="Вращать фигуру"></canvas>
+   </div>
   </div>
-  <a class="actual" href="/ExitEcho/ru/#tour"><img width="2120" height="1440" loading="lazy" src="/static/home-ru.png" alt="Скриншоты ExitEcho"></a>
+  <div class="tuner">
+   <button id="prevObject" aria-label="Предыдущая фигура"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+   <span class="object-name" aria-live="polite" data-names="Узел|Импульс|Орбита"><b>01</b><span>Узел</span></span>
+   <button id="nextObject" aria-label="Следующая фигура"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+  </div>
+  <div class="utility"><a class="scroll" href="#exitecho"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></span>Листайте вниз</a>
+   <button id="motion" aria-pressed="true" aria-label="Анимация"><i></i><i></i><i></i><i></i><i></i><span>Анимация</span></button></div>
+  <div class="drag-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5H4v4M16 5h4v4m0 6v4h-4M8 19H4v-4"/></svg>Потяните, чтобы вращать</div>
+ </div>
+</section>
+<section id="exitecho" data-repo="Feel11ng/ExitEcho" data-index="0">
+ <div class="theatre">
+  <div class="light"></div>
+  <div class="frame product">
+   <div class="shelf"><span class="eyebrow"><i></i>Проект студии</span><a href="/ru/apps/">Все программы <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+   <div class="pitch">
+    <div class="platform"><img src="/static/icon-source.png" alt="">Windows <span></span><small>v1.0.3</small></div>
+    <h2>ExitEcho</h2>
+    <p class="explanation" aria-live="polite">Узнайте, какие процессы остались после закрытия окна и сколько памяти они занимают.</p>
+    <div class="actions"><a class="button" href="/ExitEcho/ru/">О программе <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    <a class="stats" href="https://github.com/Feel11ng/ExitEcho/releases">Релизы <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+   </div>
+   <div class="stack"><a href="/ExitEcho/ru/#tour" aria-label="Посмотреть интерфейс ExitEcho"><img width="2120" height="1440" loading="lazy" src="/static/home-ru.png" alt="ExitEcho · Обзор" aria-hidden="false" style="--level:0"><img width="2120" height="1440" loading="lazy" src="/ExitEcho/media/ru/history.png" alt="ExitEcho · История" aria-hidden="true" style="--level:1"><img width="2120" height="1440" loading="lazy" src="/ExitEcho/media/ru/game.png" alt="ExitEcho · Игровой режим" aria-hidden="true" style="--level:2"></a></div>
+   <div class="tabs"><button type="button" aria-pressed="true" data-step="0" data-note="Узнайте, какие процессы остались после закрытия окна и сколько памяти они занимают."><span></span>Обзор</button><button type="button" aria-pressed="false" data-step="1" data-note="Посмотрите, какие процессы вы завершили, а какие оставили работать в фоне."><span></span>История</button><button type="button" aria-pressed="false" data-step="2" data-note="Приостановите уведомления во время игры. После матча все события можно найти в истории."><span></span>Игровой режим</button></div>
   </div>
  </div>
- <div class="steps"><button data-go="0" aria-pressed="true"><span>01</span> Окно</button><button data-go="1" aria-pressed="false"><span>02</span> Процессы</button><button data-go="2" aria-pressed="false"><span>03</span> ExitEcho</button></div>
-</section></div>
-<section id="studio" class="about">
-<div class="aboutinner"><div class="stencil" aria-hidden="true"></div>
-<div class="bio"><div class="label"><em></em>Кто за этим стоит</div>
-<h2>Привет, я Feel11ng.</h2>
-<p>Я сделал ExitEcho, потому что устал открывать диспетчер задач, чтобы проверить, действительно ли закрылась программа.</p>
-<p>В Feelven я собираю инструменты, которыми пользуюсь сам. Хочу, чтобы они хорошо работали даже на самом старом компьютере в доме.</p>
-<div class="actions"><a class="btn" href="/ru/support/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 3 12C-2 5 7 0 12 6C17 0 26 5 21 12Z"/></svg>Поддержать разработку</a><a href="https://github.com/Feel11ng">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-</div></div></section>
+</section>
+<section id="studio">
+ <div class="frame founder">
+  <div class="pass">
+   <div class="lanyard"></div>
+   <div class="badge" tabindex="0" role="group" aria-label="Пропуск студии. Потяните мышью или нажимайте стрелки.">
+    <div class="clip"></div>
+    <div class="plastic">
+     <div class="hole"></div>
+     <div class="pass-head"><img src="/static/word.svg" alt=""> <span>STUDIO</span></div>
+     <div class="holo"></div>
+     <div class="pass-foot"><b>Feel11ng</b><span>DEVELOPER</span><i></i></div>
+    </div>
+   </div>
+  </div>
+  <div class="note"><div class="eyebrow"><i></i>О студии</div>
+   <h2>Привет, я<br>Feel11ng<span>.</span></h2>
+   <p>Я то и дело открывал диспетчер задач, чтобы проверить, закрылась ли программа. Хотелось узнать это сразу после нажатия на крестик. Так появился ExitEcho.</p>
+   <p>Feelven — моя студия. Здесь я собираю программы, которыми пользуюсь сам. Хочу, чтобы они хорошо работали даже на самом старом компьютере в доме.</p>
+   <div class="actions"><a href="/ru/support/" class="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 3 12C-2 5 7 0 12 6C17 0 26 5 21 12Z"/></svg> Поддержать студию</a><a href="https://github.com/Feel11ng">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </div>
+ </div>
+</section>
 <dialog aria-label="ExitEcho"><button class="dismiss" aria-label="Закрыть">×</button><video controls playsinline preload="none"></video></dialog></main>
-<footer><a href="/ru/"><img class="logo" src="/static/logo.svg" alt="Feelven"></a><span>Small footprint. Big impact.</span><a href="/ru/apps/">Программы</a><a href="/ru/support/">Поддержать</a><a href="https://github.com/Feel11ng">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>
+<footer><div class="bigword" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 302 64" aria-hidden="true"><g fill="currentColor"><g transform="translate(0 0) scale(1) rotate(0)" fill="inherit"><path fill-rule="evenodd" d="M0 2H45V16H16V25H41V39H16V61H0Z" /></g><g transform="translate(45.5 0) scale(1) rotate(0)" fill="inherit"><path fill-rule="evenodd" d="M0 28C0 20 5 16 13 16H33C41 16 46 21 46 29V43H16V49H46Q46 61 34 61H13Q0 61 0 48ZM16 27V38H29V27Z" /></g><g transform="translate(93.5 0) scale(1) rotate(0)" fill="inherit"><path fill-rule="evenodd" d="M0 28C0 20 5 16 13 16H33C41 16 46 21 46 29V43H16V49H46Q46 61 34 61H13Q0 61 0 48ZM16 27V38H29V27Z" /></g><g transform="translate(141.5 0) scale(1) rotate(0)" fill="inherit"><path fill-rule="evenodd" d="M0 0H15V55L0 61Z" /></g><g transform="translate(157 0) scale(1) rotate(0)" fill="inherit"><path fill-rule="evenodd" d="M0 16H17L27 43L38 16H55L35 61H19Z" /></g><g transform="translate(206 0) scale(1) rotate(0)" fill="inherit"><path fill-rule="evenodd" d="M47 42H16Q17 50 24 50Q29 50 31 46H46C43 57 35 62 24 62C10 62 0 53 0 39C0 25 10 15 24 15C38 15 48 25 47 42ZM16 34H32Q31 27 24 27Q17 27 16 34Z" /></g><g transform="translate(255 0) scale(1) rotate(0)" fill="inherit"><path fill-rule="evenodd" d="M0 16H14V21C23 10 44 14 44 32V61H29V36C29 25 14 25 14 36V61H0Z" /></g></g></svg></div><a href="/ru/"><img class="logo" src="/static/logo.svg" alt="Feelven"></a><span>Small footprint. Big impact.</span><a href="/ru/apps/">Программы</a><a href="/ru/support/">Поддержать</a><a href="https://github.com/Feel11ng">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>
 </body></html>
